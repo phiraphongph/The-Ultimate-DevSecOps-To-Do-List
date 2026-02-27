@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-deployment
+spec:
+  replicas: 2 # รันแอป 2 Pods (ถ้าขาดสร้างใหม่ขึ้นมาเอง)
+  selector:
+    matchLabels:
+      app: todo-app
+  template:
+    metadata:
+      labels:
+        app: todo-app
+    spec:
+      containers:
+        - name: todo-container
+          image: todo-app:1.0
+          imagePullPolicy: Never # บังคับให้ใช้ Image ในเครื่อง (ที่เราเพิ่ง Build)
+          ports:
+            - containerPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: todo-service
+spec:
+  type: NodePort # เปิดพอร์ตให้ออกมานอก Minikube Cluster
+  selector:
+    app: todo-app
+  ports:
+    - port: 80
+      targetPort: 3000
+      nodePort: 30001 # พอร์ตที่เราจะใช้เข้าเว็บจาก Browser
