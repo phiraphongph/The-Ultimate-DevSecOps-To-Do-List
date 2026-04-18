@@ -8,12 +8,6 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
-            steps {
-                echo 'Checking out code...'
-                git 'https://github.com/phiraphongph/The-Ultimate-DevSecOps-To-Do-List'
-            }
-        }
 
 
         stage('Build') {
