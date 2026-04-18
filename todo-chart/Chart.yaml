@@ -1,0 +1,10 @@
+apiVersion: v2
+name: todo-chart
+description: A Helm chart for my DevSecOps To-Do List app
+type: application
+
+# นี่คือเวอร์ชันของตัว "Package" (ถ้าแก้ YAML ให้ขยับเลขนี้)
+version: 0.1.0
+
+# นี่คือเวอร์ชันของ "Code/Image" (ตรงกับ tag ใน Docker)
+appVersion: "1.0"
